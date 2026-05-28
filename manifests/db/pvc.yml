@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+  namespace: devops-portfolio
+spec:
+  accessModes:
+    - ReadWriteOnce       # Solo un nodo puede escribir a la vez
+  resources:
+    requests:
+      storage: 1Gi        # Solicitamos 1 Gigabyte de espacio

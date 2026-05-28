@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend                 # 👈 El nombre exacto que busca Nginx
+  namespace: devops-portfolio
+  labels:
+    app: backend
+spec:
+  type: ClusterIP
+  selector:
+    app: backend                # 👈 Redirige el tráfico a tus mismos pods de Flask
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000
